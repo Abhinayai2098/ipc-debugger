@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPC Debugger – Working Mechanism</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>🔍 IPC Debugger – Interactive Visualization</h1>
+      <p class="subtitle">
+        Real-time monitoring and visualization of Inter-Process Communication mechanisms
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Working mechanism explanation -->
+    <section class="section mechanism-section">
+      <h2>🛠️ Core Working Mechanisms</h2>
+      <div class="mechanism-grid">
+        <div class="mechanism-card">
+          <div class="mechanism-icon">📊</div>
+          <h3>Event Interception</h3>
+          <p>Hooks into system calls to capture IPC operations like send(), recv(), shmget(), sem_wait()</p>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-icon">📝</div>
+          <h3>Log Recording</h3>
+          <p>Records timestamp, process IDs, operation type, and data payload for each IPC event</p>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-icon">🔍</div>
+          <h3>Pattern Analysis</h3>
+          <p>Detects deadlocks, race conditions, and inefficient communication patterns</p>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-icon">📈</div>
+          <h3>Real-time Monitoring</h3>
+          <p>Tracks message queues, shared memory segments, and synchronization primitives</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Dashboard -->
+    <section class="section stats-section">
+      <h2>📊 Live Statistics Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Events</div>
+          <div class="stat-value" id="totalEvents">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Messages Sent</div>
+          <div class="stat-value" id="messageCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Deadlocks</div>
+          <div class="stat-value danger" id="deadlockCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Processes</div>
+          <div class="stat-value" id="processCount">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Visualization -->
+    <section class="section">
+      <h2>🔄 Process Communication Flow</h2>
+      <div class="process-visualization">
+        <div class="process-node" id="processA">
+          <div class="process-label">Process A</div>
+          <div class="process-status">Idle</div>
+        </div>
+        <div class="message-flow" id="messageFlow">
+          <div class="flow-arrow">→</div>
+        </div>
+        <div class="process-node" id="processB">
+          <div class="process-label">Process B</div>
+          <div class="process-status">Idle</div>
+        </div>
+      </div>
+      <div class="shared-resources">
+        <div class="resource-box">
+          <h4>📦 Shared Memory</h4>
+          <div class="resource-status" id="sharedMemStatus">Not accessed</div>
+        </div>
+        <div class="resource-box">
+          <h4>🔒 Semaphore Pool</h4>
+          <div class="resource-status" id="semaphoreStatus">Available: 3</div>
+        </div>
+        <div class="resource-box">
+          <h4>📬 Message Queue</h4>
+          <div class="resource-status" id="queueStatus">Empty (0/10)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live log simulation -->
+    <section class="section">
+      <h2>💻 IPC Event Log Console</h2>
+      <p class="hint">
+        Monitor real-time IPC events as they occur between processes
+      </p>
+
+      <div id="logConsole" class="console">
+        <!-- Logs will be added here by JavaScript -->
+      </div>
+
+      <div class="controls">
+        <button id="generateBtn" class="btn btn-primary">
+          <span class="btn-icon">⚡</span> Generate Event
+        </button>
+        <button id="autoToggleBtn" class="btn btn-secondary">
+          <span class="btn-icon">▶️</span> Auto Mode
+        </button>
+        <button id="clearBtn" class="btn btn-danger">
+          <span class="btn-icon">🗑️</span> Clear Logs
+        </button>
+        <button id="exportBtn" class="btn btn-success">
+          <span class="btn-icon">💾</span> Export
+        </button>
+      </div>
+      <p class="small-note">
+        Auto mode simulates continuous IPC activity with realistic timing and patterns
+      </p>
+    </section>
+
+    <!-- IPC Types Reference -->
+    <section class="section reference-section">
+      <h2>📚 IPC Mechanisms Reference</h2>
+      <div class="ipc-types-grid">
+        <div class="ipc-type-card">
+          <h3>Message Passing</h3>
+          <p>Direct communication via send/receive primitives</p>
+          <div class="badge">Synchronous</div>
+        </div>
+        <div class="ipc-type-card">
+          <h3>Shared Memory</h3>
+          <p>Fast data exchange through common memory regions</p>
+          <div class="badge">Fastest</div>
+        </div>
+        <div class="ipc-type-card">
+          <h3>Semaphores</h3>
+          <p>Synchronization primitives for resource access control</p>
+          <div class="badge">Sync</div>
+        </div>
+        <div class="ipc-type-card">
+          <h3>Message Queues</h3>
+          <p>Buffered asynchronous message delivery</p>
+          <div class="badge">Async</div>
+        </div>
+        <div class="ipc-type-card">
+          <h3>Pipes</h3>
+          <p>Unidirectional data flow between processes</p>
+          <div class="badge">Stream</div>
+        </div>
+        <div class="ipc-type-card">
+          <h3>Sockets</h3>
+          <p>Network-based communication protocol</p>
+          <div class="badge">Network</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
